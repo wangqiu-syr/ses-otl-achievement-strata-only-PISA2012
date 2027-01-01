@@ -1,8 +1,10 @@
-# Intersectional Strata in the SES–OTL–Achievement Triangle: MAIHDA, Path Models, and SEM in One Sample (US PISA 2012)
+# Intersectional Strata in the SES–OTL–Achievement Triangle (US PISA 2012): Code and Results
 
 **Report:** *One Sample, Different Strata: MAIHDA, Path Models, and Structural Equation Models of Socioeconomic Status, Opportunity to Learn, and Achievement in US PISA 2012*
 
 [Qiu Wang](https://orcid.org/0000-0003-1635-8050), Syracuse University · Version 1.0.1 · January 2027 · DOI [10.5281/zenodo.25858569](https://doi.org/10.5281/zenodo.25858569) · **[Read the report](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/report.md)** ([PDF](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/report.pdf)) · [Supplement](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/supplement.md) ([PDF](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/supplement.pdf))
+
+The report is on GitHub only and is not part of the Zenodo software archive. The manuscript of record is the preprint, which will be posted on EdArXiv.
 
 ![R 4.5.1](https://img.shields.io/badge/R-4.5.1-276DC3?logo=r&logoColor=white)
 ![Mplus 9.1](https://img.shields.io/badge/Mplus-9.1-6f42c1)
@@ -35,9 +37,9 @@ All results are associational. The term *indirect effect* refers to a component 
 
 <p align="center"><img src="results/figures/figure_hypotheses_readme.png" width="700" alt="Seven panels: one sample in 10, 16, or 21 strata, variance between strata, the indirect effect as an area, the proportion mediated, the pooled slope as a weighted mean, the part of each slope that remains when strata are added, and the difference in the indirect effect in four sets of strata"></p>
 
-Mathematics, with student weights. SES = socioeconomic status, OTL = opportunity to learn. Achievement is in PISA points divided by 10. Brackets and lines are 95% confidence intervals.
+Mathematics, with student weights. SES = socioeconomic status, OTL = opportunity to learn. Achievement is in PISA points divided by 10. Brackets and lines are 95% confidence intervals. The symbols are *a* = slope of OTL on SES, *b* = slope of achievement on OTL with SES held constant, *ab* = indirect effect, *c*′ = direct slope of achievement on SES, and *c* = total slope.
 
-- **A. One sample.** The bars show students, and each segment is one stratum. Additional variables divide nearly the same students into more and smaller strata.
+- **A. One sample.** The bars show students, and each segment is one stratum. Additional variables divide nearly the same students into more and smaller strata. Research question 4 (RQ4) asks how the results and their certainty change with the number of strata.
 - **B. Variance between strata.** The bar is the share of variance between strata (*VPC*). Its dark part is what the main effects of the demographic variables explain. The additive share (*PCV*) is this part divided by the whole bar. For SES with 21 strata, part of the variance between strata is not additive. Limits of the additive share above 1 have no meaning.
 - **C. Indirect effect.** The area of each rectangle is the indirect effect, *a* × *b*. The area is larger between strata than within strata.
 - **D. Proportion mediated.** Each bar is the total slope of achievement on SES. Its dark part is the indirect effect, and the proportion mediated is this part divided by the whole bar.
@@ -73,11 +75,13 @@ Level of support for each hypothesis (Table 8 of the [report](https://github.com
 |H3b. Decrease of *a* and *ab*, without schools|Weak. *a* 0 of 4, *ab* 5 of 24|*a* partial, 3 of 4. *ab* strong, 24 of 24|
 |H4. Same answers across sets|Direction strong, certainty partial|Direction strong, certainty partial|
 
-*Note.* Numbers are counts of 95% confidence intervals that meet the criterion in Table 1 of the report. Two numbers separated by a slash are counts as computed and after widening, of 24. *Strong*, *moderate*, *partial*, and *weak* are defined in the note to Table 1 of the report. For H4, direction refers to the sign of the estimates, and certainty refers to the conclusions from the intervals. The results share the same students and are not independent.
+*Note.* Numbers are counts of 95% confidence intervals that meet the criterion in Table 1 of the report. Two numbers separated by a slash are counts before and after widening, of 24. Intervals that were too narrow in the simulation are widened by a factor from the simulation. *Strong*, *moderate*, *partial*, and *weak* are defined in the note to Table 1 of the report. For H4, direction refers to the sign of the estimates, and certainty refers to the conclusions from the intervals. The results share the same students and are not independent.
 
 ## Data
 
-The PISA 2012 student file is public and available from the [OECD](https://www.oecd.org/en/data/datasets/pisa-2012-database.html). **No student data are in this repository.** The scripts read the US student file, and `config.R` contains its local path. SES, OTL, and the strata are defined in Sections 2.2 and 2.3 of the report. The file `results/simulation_school_sizes.csv` contains the number of tested students in 160 schools, without identifiers.
+**No student data are in this repository.** The PISA 2012 data are public. The US data files are available from the [National Center for Education Statistics](https://nces.ed.gov/surveys/pisa/datafiles.asp) (NCES 2014-028), and the international files are available from the [OECD](https://www.oecd.org/en/data/datasets/pisa-2012-database.html). **The US files are required,** because race/ethnicity (`RACETHC`) is a US variable and is not in the international files. The scripts read one SPSS file with the US students, and `config.R` contains its local path. The script `R/01_prepare_data.R` lists all variables that are read.
+
+SES, OTL, and the strata are defined in Sections 2.2 and 2.3 of the report. The file `results/simulation_school_sizes.csv` contains the number of tested students in 160 schools, without identifiers.
 
 ## Repository layout
 
@@ -199,10 +203,12 @@ Inputs and outputs of every script are in [docs/run_order.md](docs/run_order.md)
 
 - [ses-otl-achievement-school-strata-PISA2012](https://github.com/wangqiu-syr/ses-otl-achievement-school-strata-PISA2012): schools and strata in one cross-classified model (Wang, 2026).
 - [ses-otl-achievement-two-level-PISA2012](https://github.com/wangqiu-syr/ses-otl-achievement-two-level-PISA2012): the same triangle with students nested in schools (Wang & Zhang, 2026c).
+- [ses-x-ict-otl-achievement-multilevel-PISA2012](https://github.com/wangqiu-syr/ses-x-ict-otl-achievement-multilevel-PISA2012): school ICT resources and the slope of achievement on SES (Wang & Zhang, 2026a).
+- [ses-olt-achievement-TIMSS2011vsPISA2012](https://github.com/wangqiu-syr/ses-olt-achievement-TIMSS2011vsPISA2012): school-level models in TIMSS 2011 and PISA 2012 (Wang & Zhang, 2026b).
 
 ## Acknowledgment
 
-The analyses use the PISA 2012 data of the OECD. The OECD bears no responsibility for the analyses or their interpretation.
+The analyses use the PISA 2012 data of the OECD and the US data files of NCES. These organizations bear no responsibility for the analyses or their interpretation.
 
 ## AI assistance
 
@@ -212,15 +218,19 @@ Claude (Anthropic) assisted with code and manuscript development under the autho
 
 Code and results: Wang, Q. (2027). *Intersectional strata in the SES–OTL–achievement triangle (US PISA 2012): Code and results* (Version 1.0.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25858569 (all versions)
 
+Report: Wang, Q. (2027). *One sample, different strata: MAIHDA, path models, and structural equation models of socioeconomic status, opportunity to learn, and achievement in US PISA 2012* (Version 1.0.1). GitHub. https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/report.pdf (please cite the EdArXiv preprint instead once it is posted)
+
 Citation metadata are in [CITATION.cff](CITATION.cff). Please also cite the earlier studies of the triangle:
 
-> Wang, Q. (2026). *Schools and demographic strata in the association of socioeconomic status, opportunity to learn, and achievement: A cross-classified analysis of US PISA 2012* (Version 1.0.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25778867
+> Wang, Q. (2026). *Schools and demographic strata in the association of socioeconomic status, opportunity to learn, and achievement: Code and results* (Version 1.0.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25778867
 >
 > Wang, Q., & Zhang, Y. (2026a). *Do school ICT resources bend the within-school socioeconomic gradient? A two-level test with US PISA 2012* [Preprint]. EdArXiv. https://doi.org/10.35542/osf.io/et2vp_v1
 >
 > Wang, Q., & Zhang, Y. (2026b). *Opportunity to learn, socioeconomic status and school ICT in US achievement: From TIMSS 2011 to PISA 2012* [Preprint]. EdArXiv. https://osf.io/preprints/edarxiv/xsv5g_v1
 >
 > Wang, Q., & Zhang, Y. (2026c). *Where opportunity to learn is sorted: A two-level iron triangle of SES, OTL and achievement in US PISA 2012* [Preprint]. EdArXiv. https://doi.org/10.35542/osf.io/2zm94_v1
+>
+> Zhang, Y., & Wang, Q. (2020). Content learning opportunities, computer-based instruction, and students' mathematics and science achievement. *International Journal of Mathematical Education in Science and Technology, 51*(8), 1164–1180. https://doi.org/10.1080/0020739X.2020.1717659
 
 ## License
 

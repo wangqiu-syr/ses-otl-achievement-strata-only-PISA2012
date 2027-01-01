@@ -451,7 +451,7 @@ Schmidt, W. H., Burroughs, N. A., Zoido, P., & Houang, R. T. (2015). The role of
 
 Siepe, B. S., Bartoš, F., Morris, T. P., Boulesteix, A.-L., Heck, D. W., & Pawel, S. (2024). Simulation studies for methodological research in psychology: A standardized template for planning, preregistration, and reporting. *Psychological Methods*. Advance online publication. https://doi.org/10.1037/met0000695
 
-Wang, Q. (2026). *Schools and demographic strata in the association of socioeconomic status, opportunity to learn, and achievement: A cross-classified analysis of US PISA 2012* (Version 1.0.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25778867
+Wang, Q. (2026). *Schools and demographic strata in the association of socioeconomic status, opportunity to learn, and achievement: Code and results* (Version 1.0.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25778867
 
 Wang, Q., & Zhang, Y. (2026a). *Do school ICT resources bend the within-school socioeconomic gradient? A two-level test with US PISA 2012* [Preprint]. EdArXiv. https://doi.org/10.35542/osf.io/et2vp_v1
 
