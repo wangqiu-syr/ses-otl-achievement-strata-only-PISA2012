@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Not in the release archive (GitHub and Zenodo): the report and the Git settings files
+/report export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore

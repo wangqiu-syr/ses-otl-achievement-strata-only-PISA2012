@@ -2,7 +2,7 @@
 
 **Report:** *One Sample, Different Strata: MAIHDA, Path Models, and Structural Equation Models of Socioeconomic Status, Opportunity to Learn, and Achievement in US PISA 2012*
 
-[Qiu Wang](https://orcid.org/0000-0003-1635-8050), Syracuse University · Version 1.0.0 · December 2026 · DOI to be added at release · **[Read the report](report/report.md)** ([PDF](report/report.pdf)) · [Supplement](report/supplement.md) ([PDF](report/supplement.pdf))
+[Qiu Wang](https://orcid.org/0000-0003-1635-8050), Syracuse University · Version 1.0.0 · December 2026 · DOI to be added at release · **[Read the report](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/report.md)** ([PDF](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/report.pdf)) · [Supplement](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/supplement.md) ([PDF](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/supplement.pdf))
 
 ![R 4.5.1](https://img.shields.io/badge/R-4.5.1-276DC3?logo=r&logoColor=white)
 ![Mplus 9.1](https://img.shields.io/badge/Mplus-9.1-6f42c1)
@@ -43,11 +43,11 @@ Mathematics, with student weights. SES = socioeconomic status, OTL = opportunity
 - **F. Strata added.** In a model without schools, all slopes remain positive when strata are added, and they are smaller. Each bar shows the slope with strata as a percentage of the pooled slope. For *c* and *c*′, the interval lies below 100%. For *a* and *ab*, the interval includes 100%, so a decrease is not established.
 - **G. Four sets.** The difference in the indirect effect is positive in all four sets. Thick lines are intervals as computed, and thin lines are widened by a factor from the simulation. The right column counts the outcomes with a widened interval above zero.
 
-The hypotheses are listed under [Results](#results). Figure 4 of the [report](report/report.md) shows the estimates for all of them.
+The hypotheses are listed under [Results](#results). Figure 4 of the [report](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/report.md) shows the estimates for all of them.
 
 ## Recommendations
 
-These recommendations are for studies that use intersectional strata in a single survey. Sections and tables refer to the [report](report/report.md).
+These recommendations are for studies that use intersectional strata in a single survey. Sections and tables refer to the [report](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/report.md).
 
 1. **Define the strata from the research question.** Report the number of strata and the size of the smallest stratum (Table 2).
 2. **Report the variance share and the additive share for each definition of the strata.** Use restricted maximum likelihood (REML) when the number of strata is small. If a program offers only maximum likelihood, compare the additive share with its expected value for strata that differ at random (Section 2.4 and Supplement S1).
@@ -58,7 +58,7 @@ These recommendations are for studies that use intersectional strata in a single
 
 ## Results
 
-Level of support for each hypothesis (Table 8 of the [report](report/report.md)). The hypotheses were written after results from the same data were known and were not preregistered.
+Level of support for each hypothesis (Table 8 of the [report](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/report.md)). The hypotheses were written after results from the same data were known and were not preregistered.
 
 |Hypothesis|With weights|Without weights|
 |:-------------|:-----------------|:-----------------|
@@ -102,7 +102,7 @@ R/
   functions*.R            functions used by the scripts
 mplus/                    one example input per model
 results/                  saved summaries (.csv), tables/, figures/
-report/                   report and supplement (.md and .pdf)
+report/                   report and supplement (.md and .pdf), on GitHub only
 docs/
   run_order.md            every script with input and output
   simulation_plan.md      plan of the simulation
@@ -208,11 +208,11 @@ Claude (Anthropic) assisted with code and manuscript development under the autho
 
 ## How to cite
 
-Report and code: Wang, Q. (2026). *One sample, different strata: MAIHDA, path models, and structural equation models of socioeconomic status, opportunity to learn, and achievement in US PISA 2012* (Version 1.0.0) [Computer software and report]. Zenodo. DOI to be added at release.
+Code and results: Wang, Q. (2026). *Intersectional strata in the SES–OTL–achievement triangle (US PISA 2012): Code and results* (Version 1.0.0) [Computer software]. Zenodo. DOI to be added at release.
 
 Citation metadata are in [CITATION.cff](CITATION.cff). Please also cite the earlier studies of the triangle:
 
-> Wang, Q. (2026). *Schools and demographic strata in the association of socioeconomic status, opportunity to learn, and achievement: A cross-classified analysis of US PISA 2012* (Version 1.0.1) [Computer software and report]. Zenodo. https://doi.org/10.5281/zenodo.25778867
+> Wang, Q. (2026). *Schools and demographic strata in the association of socioeconomic status, opportunity to learn, and achievement: A cross-classified analysis of US PISA 2012* (Version 1.0.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25778867
 >
 > Wang, Q., & Zhang, Y. (2026a). *Do school ICT resources bend the within-school socioeconomic gradient? A two-level test with US PISA 2012* [Preprint]. EdArXiv. https://doi.org/10.35542/osf.io/et2vp_v1
 >

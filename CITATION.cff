@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
-title: "One Sample, Different Strata: MAIHDA, Path Models, and Structural Equation Models of Socioeconomic Status, Opportunity to Learn, and Achievement in US PISA 2012"
+title: "Intersectional Strata in the SES–OTL–Achievement Triangle (US PISA 2012): Code and Results"
+abstract: "R scripts, Mplus input files, saved results, tables, and figures for variance models (MAIHDA), path models, structural equation models, and a simulation with 10, 16, and 21 intersectional strata in US PISA 2012. Student data are not included."
 version: "1.0.0"
 date-released: "2026-12-31"
 license: MIT
