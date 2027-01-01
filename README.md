@@ -7,6 +7,8 @@
 ![R 4.5.1](https://img.shields.io/badge/R-4.5.1-276DC3?logo=r&logoColor=white)
 ![Mplus 9.1](https://img.shields.io/badge/Mplus-9.1-6f42c1)
 ![lavaan 0.7-4](https://img.shields.io/badge/lavaan-0.7--4-276DC3)
+![MAIHDA 0.3.1](https://img.shields.io/badge/MAIHDA-0.3.1-276DC3)
+![WeMix 4.0.3](https://img.shields.io/badge/WeMix-4.0.3-276DC3)
 ![Data: PISA 2012, OECD](https://img.shields.io/badge/data-PISA_2012,_OECD-0969da)
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-2E7D32)](LICENSE)
 [![Report license: CC BY 4.0](https://img.shields.io/badge/report-CC_BY_4.0-A0522D)](LICENSE-report)
@@ -33,15 +35,15 @@ All results are associational. The term *indirect effect* refers to a component 
 
 <p align="center"><img src="results/figures/figure_hypotheses_readme.png" width="700" alt="Seven panels: one sample in 10, 16, or 21 strata, variance between strata, the indirect effect as an area, the proportion mediated, the pooled slope as a weighted mean, the part of each slope that remains when strata are added, and the difference in the indirect effect in four sets of strata"></p>
 
-Mathematics, with student weights. SES = socioeconomic status, OTL = opportunity to learn. Brackets and lines are 95% confidence intervals.
+Mathematics, with student weights. SES = socioeconomic status, OTL = opportunity to learn. Achievement is in PISA points divided by 10. Brackets and lines are 95% confidence intervals.
 
 - **A. One sample.** The bars show students, and each segment is one stratum. Additional variables divide nearly the same students into more and smaller strata.
-- **B. Variance between strata.** The bar is the share of variance between strata (*VPC*). Its dark part is what the main effects of the demographic variables explain. The additive share (*PCV*) is this part divided by the whole bar. For SES with 21 strata, part of the variance between strata is not additive.
+- **B. Variance between strata.** The bar is the share of variance between strata (*VPC*). Its dark part is what the main effects of the demographic variables explain. The additive share (*PCV*) is this part divided by the whole bar. For SES with 21 strata, part of the variance between strata is not additive. Limits of the additive share above 1 have no meaning.
 - **C. Indirect effect.** The area of each rectangle is the indirect effect, *a* × *b*. The area is larger between strata than within strata.
 - **D. Proportion mediated.** Each bar is the total slope of achievement on SES. Its dark part is the indirect effect, and the proportion mediated is this part divided by the whole bar.
-- **E. Pooled slope.** The slope for pooled students is a weighted mean of the slope within strata and the slope across strata. The weight .167 is the share of SES variation between the 10 strata.
+- **E. Pooled slope.** The slope for pooled students is a weighted mean of the slope within strata and the slope across strata. The weight .167 is the share of SES variation between the 10 strata. The slope across strata weights strata by size and is not the between-stratum slope in Panel D, in which strata count approximately equally.
 - **F. Strata added.** In a model without schools, all slopes remain positive when strata are added, and they are smaller. Each bar shows the slope with strata as a percentage of the pooled slope. For *c* and *c*′, the interval lies below 100%. For *a* and *ab*, the interval includes 100%, so a decrease is not established.
-- **G. Four sets.** The difference in the indirect effect is positive in all four sets. Thick lines are intervals as computed, and thin lines are widened by a factor from the simulation. The right column counts the outcomes with a widened interval above zero.
+- **G. Four sets.** The difference in the indirect effect is positive in all four sets. Thick lines are the original intervals. Thin lines are widened intervals, because the original intervals were too narrow in the simulation. With 10 strata, no widening was needed. The right column counts the outcomes with a widened interval above zero.
 
 The hypotheses are listed under [Results](#results). Figure 4 of the [report](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/report.md) shows the estimates for all of them.
 

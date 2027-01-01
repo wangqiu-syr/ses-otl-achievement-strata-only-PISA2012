@@ -4,7 +4,7 @@ type: software
 title: "Intersectional Strata in the SES–OTL–Achievement Triangle (US PISA 2012): Code and Results"
 abstract: "R scripts, Mplus input files, saved results, tables, and figures for variance models (MAIHDA), path models, structural equation models, and a simulation with 10, 16, and 21 intersectional strata in US PISA 2012. Student data are not included."
 version: "1.0.0"
-date-released: "2026-12-31"
+date-released: "2027-01-01"
 license: MIT
 repository-code: "https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012"
 keywords:

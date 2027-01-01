@@ -198,7 +198,7 @@ Table S4 gives the estimates behind Table 5 of the report for mathematics. The f
 
 ## S5 All Outcomes and Sets
 
-Figures S1 and S2 correspond to Figures 2 and 3 of the report, without student weights. Figures S3 and S4 show the paths for all six outcomes, with and without student weights. The estimates behind Figures 3, S2, S3, and S4 are in Table S5a, which is a file of the repository (`results/tables/table_S5a.md`) because of its length. The intervals of the differences between the two levels for the single paths are in `results/level_differences.csv`. They are computed in the same way as those of Δ*IND*. Table S5b gives the change of every slope, and Table S5c gives the variance shares of all variables. Table S5d gives the change of *c* and *c*′ when an indicator variable for each school is in both one-level models, so that all slopes are slopes within schools. The decreases are then smaller, and with student weights *c*′ no longer decreases in three results.
+Figures S1 and S2 correspond to Figures 2 and 3 of the report, without student weights. Figures S3 and S4 show the paths for all six outcomes, with and without student weights. The estimates behind Figures 3, S2, S3, and S4 are in Table S5a, which is a file of the repository (`results/tables/table_S5a.md`) because of its length. The intervals of the differences between the two levels for the single paths are in `results/level_differences.csv`. They are computed in the same way as those of Δ*IND*. Table S5b gives the change of every slope, and Table S5c gives the variance shares of all variables. Table S5d gives the change of *c*, *c*′, *ab*, and *a* when an indicator variable for each school is in both one-level models, so that all slopes are slopes within schools. The decreases in *c* and *c*′ are then smaller, and with student weights *c*′ no longer decreases in three results.
 
 **Table S5b**
 
@@ -326,7 +326,7 @@ Figures S1 and S2 correspond to Figures 2 and 3 of the report, without student w
 
 **Table S5d**
 
-*Change of c and c′ When Strata Are Added, Without and With School Indicators in the Model: Mathematics*
+*Change of c, c′, ab, and a When Strata Are Added, Without and With School Indicators in the Model: Mathematics*
 
 |Change|10|16, immigrant status|16, home language|21|Below zero, all outcomes|
 |:---------|--------:|--------:|--------:|--------:|-----:|
@@ -335,13 +335,17 @@ Figures S1 and S2 correspond to Figures 2 and 3 of the report, without student w
 |*c*, with schools|−0.12 [−0.24, 0.00]|−0.06 [−0.19, 0.08]|−0.09 [−0.24, 0.05]|−0.04 [−0.19, 0.12]|10 of 24|
 |*c*′, without schools|−0.39 [−0.58, −0.20]|−0.37 [−0.57, −0.17]|−0.41 [−0.62, −0.20]|−0.36 [−0.58, −0.15]|23 of 24|
 |*c*′, with schools|−0.07 [−0.19, 0.05]|−0.02 [−0.15, 0.12]|−0.05 [−0.19, 0.10]|0.00 [−0.16, 0.16]|3 of 24|
+|*ab*, with schools|−0.05 [−0.09, −0.01]|−0.04 [−0.09, 0.01]|−0.05 [−0.10, 0.01]|−0.04 [−0.09, 0.01]|12 of 24|
+|*a*, with schools|−0.015 [−0.027, −0.004]|−0.012 [−0.028, 0.004]|−0.014 [−0.029, 0.002]|−0.011 [−0.026, 0.005]|1 of 4|
 |**Without weights**||||||
 |*c*, without schools|−0.56 [−0.74, −0.38]|−0.50 [−0.68, −0.33]|−0.53 [−0.71, −0.34]|−0.48 [−0.67, −0.29]|24 of 24|
 |*c*, with schools|−0.16 [−0.26, −0.05]|−0.09 [−0.22, 0.03]|−0.12 [−0.25, 0.01]|−0.07 [−0.21, 0.06]|12 of 24|
 |*c*′, without schools|−0.45 [−0.60, −0.29]|−0.40 [−0.56, −0.24]|−0.43 [−0.60, −0.26]|−0.38 [−0.55, −0.21]|24 of 24|
 |*c*′, with schools|−0.11 [−0.22, −0.01]|−0.06 [−0.18, 0.06]|−0.08 [−0.20, 0.04]|−0.04 [−0.17, 0.09]|9 of 24|
+|*ab*, with schools|−0.04 [−0.08, 0.00]|−0.03 [−0.08, 0.01]|−0.04 [−0.08, 0.01]|−0.04 [−0.08, 0.01]|12 of 24|
+|*a*, with schools|−0.012 [−0.023, −0.002]|−0.009 [−0.023, 0.005]|−0.011 [−0.024, 0.002]|−0.010 [−0.024, 0.003]|1 of 4|
 
-*Note.* Slope with stratum indicators minus slope without them. The last column counts the intervals below zero for all outcomes and sets. A limit shown as 0.00 can lie on either side of zero. The difference between the changes with and without schools has an interval that excludes zero in all 48 comparisons of *c* and *c*′, with and without student weights.
+*Note.* Slope with stratum indicators minus slope without them. The last column counts the intervals below zero for all outcomes and sets. The slope *a* does not involve achievement, so it has four results. The changes of *ab* and *a* without schools are in Table 6 of the report. A limit shown as 0.00 can lie on either side of zero. The difference between the changes with and without schools has an interval that excludes zero in all 48 comparisons of *c* and *c*′, with and without student weights.
 
 **Figure S1**
 
