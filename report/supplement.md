@@ -1,6 +1,6 @@
 # Supplement to "One Sample, Different Strata: MAIHDA, Path Models, and Structural Equation Models of Socioeconomic Status, Opportunity to Learn, and Achievement in US PISA 2012"
 
-Qiu Wang (Syracuse University) · December 2026
+Qiu Wang (Syracuse University) · Version 1.0.1 · January 2027 · Code and results: https://doi.org/10.5281/zenodo.25858569
 
 Symbols and abbreviations are those of the report. Achievement is in PISA points divided by 10. Intervals are 95% confidence intervals. Tables are numbered by section, and figures are numbered consecutively. The references are in the report.
 
@@ -9,7 +9,7 @@ Symbols and abbreviations are those of the report. Achievement is in PISA points
 **Change of *b* and *c*′.** For the variables *U* and *V*, let *T*<sub>UV</sub>, *W*<sub>UV</sub>, and *B*<sub>UV</sub> be the weighted total, within-stratum, and between-stratum sums of squares and products. They satisfy *T*<sub>UV</sub> = *W*<sub>UV</sub> + *B*<sub>UV</sub>. Let **T**, **W**, and **B** be the 2 × 2 matrices of these sums for SES and OTL, and let β = (*c*′, *b*) be the slopes of achievement on both predictors. With the subscripts of Equation 7 of the report,
 
 ```math
-\beta_w - \beta_{pool} = -\mathbf{T}^{-1}\mathbf{B}\,(\beta_S - \beta_w). \tag{S1}
+\beta_w - \beta_{pool} = -\mathbf{T}^{-1}\mathbf{B}\,(\beta_S - \beta_w). \qquad (\text{S1})
 ```
 
 The proof uses the normal equations of the two regressions, **T**β<sub>pool</sub> = **W**β<sub>w</sub> + **B**β<sub>S</sub>, and **W** = **T** − **B**. The weight **T**<sup>−1</sup>**B** is the matrix that Mundlak (1978, pp. 74–75) gave for the pooled least-squares slopes. Equation 7 is the case of one predictor, where this matrix is η². Because the weight is a matrix, a difference in one slope also affects the change of the other slope. The change of *b* can therefore differ in size and sign from the change that the difference in *b* alone would give.
@@ -472,13 +472,13 @@ Figures S1 and S2 correspond to Figures 2 and 3 of the report, without student w
 Random error in SES flattens the slope within strata more than the slope across stratum means, because errors partly cancel in a mean. Part of a decrease of *c* can therefore result from measurement error. Table S7 repeats the test of the change of *c* with SES corrected for an assumed reliability *r* within strata. With the sums of Section S1, the corrected slopes are
 
 ```math
-c_w = \frac{W_{XY}}{r\,W_{XX}}, \qquad c_{pool} = \frac{T_{XY}}{T_{XX} - (1 - r)\,W_{XX}\,d_T/d_W}. \tag{S2}
+c_w = \frac{W_{XY}}{r\,W_{XX}}, \qquad c_{pool} = \frac{T_{XY}}{T_{XX} - (1 - r)\,W_{XX}\,d_T/d_W}. \qquad (\text{S2})
 ```
 
 In Equation S2, the factors *d*<sub>W</sub> and *d*<sub>T</sub> are the degrees of freedom of the two weighted sums of squares,
 
 ```math
-d_W = \sum_s \Bigl( W_s - \frac{\sum_{i \in s} w_i^2}{W_s} \Bigr), \qquad d_T = \sum_i w_i - \frac{\sum_i w_i^2}{\sum_i w_i}, \tag{S3}
+d_W = \sum_s \Bigl( W_s - \frac{\sum_{i \in s} w_i^2}{W_s} \Bigr), \qquad d_T = \sum_i w_i - \frac{\sum_i w_i^2}{\sum_i w_i}, \qquad (\text{S3})
 ```
 
 where *W*<sub>s</sub> is the sum of the weights in stratum *s*. Their ratio is 1.003 to 1.008 in the four sets. The correction assumes that the errors are independent across students, have the same variance for all students, and are unrelated to SES, achievement, and the weights.

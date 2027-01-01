@@ -2,7 +2,7 @@
 
 **Report:** *One Sample, Different Strata: MAIHDA, Path Models, and Structural Equation Models of Socioeconomic Status, Opportunity to Learn, and Achievement in US PISA 2012*
 
-[Qiu Wang](https://orcid.org/0000-0003-1635-8050), Syracuse University · Version 1.0.0 · December 2026 · DOI to be added at release · **[Read the report](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/report.md)** ([PDF](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/report.pdf)) · [Supplement](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/supplement.md) ([PDF](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/supplement.pdf))
+[Qiu Wang](https://orcid.org/0000-0003-1635-8050), Syracuse University · Version 1.0.1 · January 2027 · DOI [10.5281/zenodo.25858569](https://doi.org/10.5281/zenodo.25858569) · **[Read the report](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/report.md)** ([PDF](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/report.pdf)) · [Supplement](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/supplement.md) ([PDF](https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012/blob/main/report/supplement.pdf))
 
 ![R 4.5.1](https://img.shields.io/badge/R-4.5.1-276DC3?logo=r&logoColor=white)
 ![Mplus 9.1](https://img.shields.io/badge/Mplus-9.1-6f42c1)
@@ -210,7 +210,7 @@ Claude (Anthropic) assisted with code and manuscript development under the autho
 
 ## How to cite
 
-Code and results: Wang, Q. (2026). *Intersectional strata in the SES–OTL–achievement triangle (US PISA 2012): Code and results* (Version 1.0.0) [Computer software]. Zenodo. DOI to be added at release.
+Code and results: Wang, Q. (2027). *Intersectional strata in the SES–OTL–achievement triangle (US PISA 2012): Code and results* (Version 1.0.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25858569 (all versions)
 
 Citation metadata are in [CITATION.cff](CITATION.cff). Please also cite the earlier studies of the triangle:
 

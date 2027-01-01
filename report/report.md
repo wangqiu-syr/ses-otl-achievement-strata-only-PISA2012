@@ -1,6 +1,6 @@
 # One Sample, Different Strata: MAIHDA, Path Models, and Structural Equation Models of Socioeconomic Status, Opportunity to Learn, and Achievement in US PISA 2012
 
-[Qiu Wang](https://orcid.org/0000-0003-1635-8050) (Syracuse University) · December 2026
+[Qiu Wang](https://orcid.org/0000-0003-1635-8050) (Syracuse University) · Version 1.0.1 · January 2027 · Code and results: https://doi.org/10.5281/zenodo.25858569
 
 ## Abstract
 
@@ -71,13 +71,13 @@ Supplement S3 compares further definitions: 23 strata that separate the multirac
 The first approach is MAIHDA. For each variable, a random-intercept model places student *i* in stratum *s*:
 
 ```math
-y_{is} = \beta_0 + u_s + e_{is}, \qquad u_s \sim N(0, \tau^2), \quad e_{is} \sim N(0, \sigma^2). \tag{1}
+y_{is} = \beta_0 + u_s + e_{is}, \qquad u_s \sim N(0, \tau^2), \quad e_{is} \sim N(0, \sigma^2). \qquad (1)
 ```
 
 A second model adds to Equation 1 the main effects of the variables that define the strata. The variance partition coefficient (*VPC*) is the share of variance lying between strata. The proportional change in variance (*PCV*) is the portion of between-stratum variance explained by these main effects (Evans, Leckie, et al., 2024):
 
 ```math
-VPC = \frac{\tau_1^2}{\tau_1^2 + \sigma_1^2}, \qquad PCV = \frac{\tau_1^2 - \tau_2^2}{\tau_1^2}. \tag{2}
+VPC = \frac{\tau_1^2}{\tau_1^2 + \sigma_1^2}, \qquad PCV = \frac{\tau_1^2 - \tau_2^2}{\tau_1^2}. \qquad (2)
 ```
 
 Subscripts 1 and 2 denote models without and with main effects, respectively. A *PCV* near 1 indicates that differences between strata are largely additive. This quantity is the additive share. The *remaining VPC* is the variance partition coefficient from the model with main effects. If the means of strata of equal size varied at random, without a systematic additive pattern, the expected *PCV* under maximum likelihood (ML) would still be approximately .56 with 10 strata, .40 with 16, and .35 with 21, because the main effects absorb degrees of freedom between strata (Supplement S1). Restricted maximum likelihood (REML) corrects for these degrees of freedom and is therefore used to evaluate H1a and H1b.
@@ -87,20 +87,26 @@ Subscripts 1 and 2 denote models without and with main effects, respectively. A 
 The second approach is a two-level mediation model with students at level 1 and strata at level 2 (Figure 1; Preacher et al., 2010). It has two versions. The *structural equation model* (SEM) uses latent stratum means (Lüdtke et al., 2008). For SES (*X*), OTL (*M*), and achievement (*Y*), it is
 
 ```math
-M_{is} = \mu^{M}_{s} + a_W (X_{is} - \mu^{X}_{s}) + e^{M}_{is}, \qquad Y_{is} = \mu^{Y}_{s} + b_W (M_{is} - \mu^{M}_{s}) + c'_W (X_{is} - \mu^{X}_{s}) + e^{Y}_{is}, \tag{3}
+\begin{gathered}
+M_{is} = \mu^{M}_{s} + a_W (X_{is} - \mu^{X}_{s}) + e^{M}_{is}, \cr
+Y_{is} = \mu^{Y}_{s} + b_W (M_{is} - \mu^{M}_{s}) + c'_W (X_{is} - \mu^{X}_{s}) + e^{Y}_{is},
+\end{gathered} \qquad (3)
 ```
 
 ```math
-\mu^{M}_{s} = \alpha^{M} + a_B\, \mu^{X}_{s} + \zeta^{M}_{s}, \qquad \mu^{Y}_{s} = \alpha^{Y} + b_B\, \mu^{M}_{s} + c'_B\, \mu^{X}_{s} + \zeta^{Y}_{s}. \tag{4}
+\begin{gathered}
+\mu^{M}_{s} = \alpha^{M} + a_B\, \mu^{X}_{s} + \zeta^{M}_{s}, \cr
+\mu^{Y}_{s} = \alpha^{Y} + b_B\, \mu^{M}_{s} + c'_B\, \mu^{X}_{s} + \zeta^{Y}_{s}.
+\end{gathered} \qquad (4)
 ```
 
 In Equations 3 and 4, μ denotes a latent stratum mean, α an intercept, and *e* and ζ residual terms. The subscripts W and B denote paths within and between strata. A latent mean accounts for sampling error in the stratum mean but not for measurement error in students' SES or OTL values. The *path model* replaces the latent means of SES and OTL with observed weighted means and includes both the deviations and the means as predictors (Zhang et al., 2009). The stratum mean of achievement remains latent. At each level *k* = W, B, the quantities of interest are
 
 ```math
 \begin{gathered}
-IND_k = a_k b_k, \qquad c_k = c'_k + a_k b_k, \qquad PM_k = \frac{IND_k}{c_k}, \\
+IND_k = a_k b_k, \qquad c_k = c'_k + a_k b_k, \qquad PM_k = \frac{IND_k}{c_k}, \cr
 \Delta IND = IND_B - IND_W, \qquad \Delta PM = PM_B - PM_W.
-\end{gathered} \tag{5}
+\end{gathered} \qquad (5)
 ```
 
 **Figure 1**
@@ -118,13 +124,13 @@ The SEM is the primary model. The path model serves as a robustness check based 
 RQ3 compares two one-level models, both without school variables. The pooled model regresses OTL on SES, and achievement on SES and OTL. The total slope *c* comes from the regression of achievement on SES alone. The second model adds an indicator variable for each stratum, so its slopes are within-stratum slopes. This is the within, or fixed-effects, estimator (Mundlak, 1978, p. 75). A third model replaces the stratum indicators with the main effects of the demographic variables and indicates how much of the change is additive. All three models are fitted by least squares, with and without student weights. For a model with one predictor, the change can be expressed exactly. Let *w*<sub>i</sub> denote the student weight, *W*<sub>s</sub> the sum of weights in stratum *s*, and *x̄*<sub>s</sub> and *x̄* the weighted stratum and overall means of SES. The share of SES variation lying between strata is
 
 ```math
-\eta^2 = \frac{\sum_s W_s (\bar{x}_s - \bar{x})^2}{\sum_i w_i (x_i - \bar{x})^2}. \tag{6}
+\eta^2 = \frac{\sum_s W_s (\bar{x}_s - \bar{x})^2}{\sum_i w_i (x_i - \bar{x})^2}. \qquad (6)
 ```
 
 Let *c*<sub>w</sub> denote the within-stratum slope, *c*<sub>S</sub> the slope across stratum means weighted by *W*<sub>s</sub>, and *c*<sub>pool</sub> the pooled slope. Then
 
 ```math
-c_{pool} = (1 - \eta^2)\, c_w + \eta^2 c_S, \qquad c_w - c_{pool} = -\eta^2 (c_S - c_w). \tag{7}
+c_{pool} = (1 - \eta^2)\, c_w + \eta^2 c_S, \qquad c_w - c_{pool} = -\eta^2 (c_S - c_w). \qquad (7)
 ```
 
 The same form applies to *a*. The pooled slope is therefore a weighted combination of the slope within strata and the slope across strata. Mundlak (1978, pp. 74–75) expressed pooled least-squares slopes in this form using a weight matrix and showed that they are generally biased for within-group slopes when group effects are related to the predictors. A slope decreases when strata differ in SES and the slope across strata is steeper than the slope within strata. The relevant weight is η², not the *VPC*, because η² weights strata by size. For *b* and *c*′, the weights are matrices, and the change in *ab* equals the change in *c* minus the change in *c*′ (Supplement S1). The slopes *a*<sub>w</sub> and *c*<sub>w</sub> are estimated from the students with an OTL value. They are not identical to *a*<sub>W</sub> and *c*<sub>W</sub> from the SEM, which uses all students. In Equation 7, each student counts by the student weight, so the one-level slopes describe students. In Equation 4, each stratum has approximately the same weight, with less weight for small strata, so the between-stratum paths of the SEM describe strata.
@@ -134,7 +140,7 @@ The same form applies to *a*. The pooled slope is therefore a weighted combinati
 Results with student weights describe the US student population, whereas results without weights describe the sample. Standard errors use PISA's 80 replicate weights, which follow Fay's method with a factor of .5 (OECD, 2014). The sampling variance of an estimate θ is
 
 ```math
-Var(\hat{\theta}) = \frac{1}{20} \sum_{r=1}^{80} (\hat{\theta}_r - \hat{\theta})^2. \tag{8}
+Var(\hat{\theta}) = \frac{1}{20} \sum_{r=1}^{80} (\hat{\theta}_r - \hat{\theta})^2. \qquad (8)
 ```
 
 Without student weights, each replicate retains only the ratio of the replicate weight to the final weight. Differences, products, and ratios were calculated within each replicate and plausible value, and the estimates and the variances from Equation 8 were combined across the five plausible values using Rubin's (1987) rules. Strata are treated as fixed. The intervals therefore account for the sampling of schools and students but not for a sampling of strata.
@@ -399,7 +405,7 @@ In US PISA 2012, intersectional strata differed in SES, OTL, and achievement, an
 
 ## Data and Code Availability
 
-The PISA 2012 data are publicly available from the OECD. The code, example Mplus inputs, simulation settings, and summary results are available on GitHub (https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012) and will be archived on Zenodo (DOI to be added at release). No student data are included.
+The PISA 2012 data are publicly available from the OECD. The code, example Mplus inputs, simulation settings, and summary results are available on GitHub (https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012) and are archived on Zenodo (https://doi.org/10.5281/zenodo.25858569). No student data are included.
 
 ## AI Assistance
 
