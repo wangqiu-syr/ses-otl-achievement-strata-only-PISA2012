@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "One Sample, Different Strata: MAIHDA, Path Models, and Structural Equation Models of Socioeconomic Status, Opportunity to Learn, and Achievement in US PISA 2012"
+version: "1.0.0"
+date-released: "2026-12-31"
+license: MIT
+repository-code: "https://github.com/wangqiu-syr/ses-otl-achievement-strata-only-PISA2012"
+keywords:
+  - socioeconomic status
+  - opportunity to learn
+  - multilevel mediation
+  - MAIHDA
+  - PISA 2012
+authors:
+  - family-names: Wang
+    given-names: Qiu
+    affiliation: Syracuse University
+    orcid: "https://orcid.org/0000-0003-1635-8050"

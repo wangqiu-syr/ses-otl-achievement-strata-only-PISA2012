@@ -1,0 +1,9 @@
+# Simulated data and Mplus inputs: 2 numbers of strata x 120 data sets x 2 models x 81 weights = 38,880 runs. Output: work_dir/mplus_simulation (about 8 GB, outside the repository). Nothing is run here.
+# Optional arguments: first and last data set (default 1 120)
+source("R/functions.R"); source("R/functions_simulation.R"); library(parallel); a <- as.integer(commandArgs(TRUE)); if (!length(a)) a <- c(1, 120); out <- file.path(work_dir, "mplus_simulation"); for (J in J_values) dir.create(file.path(out, paste0("J", J)), showWarnings = FALSE, recursive = TRUE)
+write_one <- function(j) { J <- j$J; r <- j$r; dir <- file.path(out, paste0("J", J)); fx <- fixed_strata(J); set.seed(seed_of(J, r)); d <- draw_sample(J, calibration(J), fx, school_sizes()); stopifnot(length(unique(d$STR[!is.na(d$OTL)])) == J)
+  for (b in 0:80) { w <- if (b == 0) d$w1 else d$w1 * replicate_factor(d, b); sb <- group_mean(d$SES, d$STR, w); ob <- group_mean(d$OTL, d$STR, w); dat <- sprintf("d%03d_b%02d.dat", r, b)
+    fwrite(round(data.table(d$STR, d$SES, d$OTL, d$SES - sb, sb, d$OTL - ob, ob, d$Y, w, 1), 7), file.path(dir, dat), sep = " ", col.names = FALSE, na = "-999", scipen = 50)
+    for (m in c("pm3", "sem3")) { n <- sprintf("%s_j%d_r%03d_b%02d", m, J, r, b); writeLines(input_text(m, n, dat, "  NAMES ARE STR SESR OTLR SESW SESB OTLW OTLB Y W1 W2;"), file.path(dir, paste0(n, ".inp"))) } }; NULL }
+cl <- makeCluster(4); clusterExport(cl, "out"); invisible(clusterEvalQ(cl, { source("R/functions_simulation.R"); setDTthreads(1) })); jobs <- expand.grid(r = a[1]:a[2], J = J_values); invisible(parLapplyLB(cl, split(jobs, seq_len(nrow(jobs))), write_one)); stopCluster(cl)
+q <- CJ(r = a[1]:a[2], J = J_values, b = 0:80, model = c("pm3", "sem3")); q[, `:=`(folder = paste0("J", J), name = sprintf("%s_j%d_r%03d_b%02d", model, J, r, b))]; fwrite(q[order(b > 0, r, J, b)], file.path(out, "queue.csv")); cat("inputs:", nrow(q), "\n")

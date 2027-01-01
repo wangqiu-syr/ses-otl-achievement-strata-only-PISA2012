@@ -1,0 +1,35 @@
+# Private working material: drafts, draft PDFs, papers, notes. Never committed.
+_private/
+
+# Data: raw, derived or posterior draws. Never committed.
+data/
+derived/
+*.sav
+*.sas7bdat
+*.dta
+*.rds
+*.RData
+*.dat
+*.zip
+*_draws.*
+
+# Local paths
+config.R
+config.ps1
+
+# PDFs: only the released report and supplement
+*.pdf
+!report/report.pdf
+!report/supplement.pdf
+
+# LaTeX, R, editors, system
+*.tex
+*.aux
+*.log
+.Rhistory
+.Rproj.user/
+*.Rproj
+.vscode/
+.DS_Store
+Thumbs.db
+*~

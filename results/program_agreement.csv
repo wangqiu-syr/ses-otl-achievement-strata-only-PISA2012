@@ -1,0 +1,14 @@
+program,what,compared_with,values,criterion,largest,failed,boundary,boundary_not_zero_in_R
+MAIHDA,VPC,R script 02,64,0.005,1.91164675500399e-06,0,71,0
+MAIHDA,PCV,R script 02,64,0.005,2.38335239322041e-07,0,71,0
+Mplus,VPC,R script 02,64,0.005,6.28359741988716e-07,0,15,0
+Mplus,PCV,R script 02,64,0.005,0.00321517610491673,0,15,0
+"Mplus, default convergence",VPC,R script 02,64,0.005,0.00285027781543717,0,16,0
+"Mplus, default convergence",PCV,R script 02,64,0.005,0.00321121536569713,0,16,0
+lavaan,VPC,R script 02,64,0.005,4.35107843643756e-08,0,71,0
+lavaan,PCV,R script 02,64,0.005,7.98798178046623e-05,0,71,0
+lavaan,"SEM3, weights: none, base, difference / SE",Mplus,1320,0.05,0.0378801504755,0,,
+lavaan,"PM3, weights: student, base, difference / SE",Mplus,1320,0.05,0.0343142604473438,0,,
+lavaan,"SEM3, weights: student, base, difference / SE",Mplus,1320,0.05,0.0329861650690359,0,,
+lavaan,"SEM3, weights: student, replicates, difference / SE",Mplus,4400,0.05,0.0304228570468491,0,,
+lavaan,"SEM3, weights: student, replicate standard error, ratio - 1",Mplus,11,0.02,0.00136664150155608,0,,

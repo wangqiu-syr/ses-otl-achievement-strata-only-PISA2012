@@ -1,0 +1,40 @@
+TITLE: pm3_J10_MAT_pv1_b00;
+DATA:
+  FILE = "d_b00.dat";
+VARIABLE:
+  NAMES ARE
+    STR SESR OTLR SESW SESB OTLW OTLB W1 W2 MAT1 MAT2 MAT3 MAT4 MAT5
+    REA1 REA2 REA3 REA4 REA5 SCI1 SCI2 SCI3 SCI4 SCI5 CRE1 CRE2 CRE3
+    CRE4 CRE5 CMA1 CMA2 CMA3 CMA4 CMA5 CPR1 CPR2 CPR3 CPR4 CPR5;
+  MISSING ARE ALL (-999);
+  USEVARIABLES = SESW OTLW SESB OTLB Y;
+  WITHIN = SESW OTLW;
+  BETWEEN = SESB OTLB;
+  CLUSTER = STR;
+  WEIGHT = W1; BWEIGHT = W2;
+  WTSCALE = UNSCALED; BWTSCALE = UNSCALED;
+DEFINE:
+  Y = MAT1;
+ANALYSIS:
+  TYPE = TWOLEVEL;
+  ESTIMATOR = MLR;
+MODEL:
+  %WITHIN%
+  OTLW ON SESW (aw);
+  Y ON OTLW (bw);
+  Y ON SESW (cw);
+  %BETWEEN%
+  OTLB ON SESB (ab);
+  Y ON OTLB (bb);
+  Y ON SESB (cb);
+MODEL CONSTRAINT:
+  NEW(ind_w ind_b tot_w tot_b pm_w pm_b dind dpm);
+  ind_w = aw * bw;
+  ind_b = ab * bb;
+  tot_w = aw * bw + cw;
+  tot_b = ab * bb + cb;
+  pm_w = aw * bw / (aw * bw + cw);
+  pm_b = ab * bb / (ab * bb + cb);
+  dind = ab * bb - aw * bw;
+  dpm = ab * bb / (ab * bb + cb) - aw * bw / (aw * bw + cw);
+OUTPUT: TECH1 TECH3 STANDARDIZED;

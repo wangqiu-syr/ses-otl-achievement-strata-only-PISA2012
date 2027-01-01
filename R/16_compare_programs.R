@@ -1,0 +1,29 @@
+# Agreement of the programs on the same models and students.
+# Criteria: path models, estimates within 5% of the replicate-weight standard error and standard errors within 2%; VPC and PCV within .005 (means over plausible values).
+# A remaining variance of zero in the model with main effects is a boundary case (PCV = 1). It is no disagreement if the share of our own ML code is below .001 for the same plausible value.
+# Input: results of scripts 02, 07, 13, 14 and 15; Mplus outputs of the random-intercept models. Output: results/variance_by_program.csv, results/program_agreement.csv
+source("R/functions.R"); source("R/functions_mplus.R"); S <- read_students(); d <- S$d; X <- cbind(SES = d$ses, OTL = d$otl, S$y); main <- names(sets)[1:4]
+# our own ML code, one plausible value at a time
+own <- CJ(program = "R script 02", set = main, variable = colnames(X), weights = c("w", "u"), sorted = FALSE)
+own <- own[, { i <- which(!is.na(kept_stratum(d, sets[[set]])) & !is.na(X[, variable])); f <- factor(kept_stratum(d, sets[[set]])[i]); y <- X[i, variable]; y <- y - mean(y); w <- if (weights == "w") S$w[i, 1] else rep(1, length(i)); w <- w * length(i) / sum(w)
+  n <- rowsum(w, f)[, 1]; sy <- rowsum(w * y, f)[, 1]; Z <- main_effects(levels(f)); a <- fit(n, sy, sum(w * y^2), Z[, 1, drop = FALSE], FALSE); b <- fit(n, sy, sum(w * y^2), Z, FALSE); .(tau2_null = a[[1]], sigma2_null = a[[2]], tau2_main = b[[1]], sigma2_main = b[[2]]) }, by = .(program, set, variable, weights)]
+wide <- function(L) dcast(L, program + set + variable + weights ~ model, value.var = c("tau2", "sigma2"))
+P <- wide(fread("results/variance_r_packages.csv")[, .(program, set, variable, weights, model, tau2 = ifelse(converged, tau2, NA), sigma2 = ifelse(converged, sigma2, NA))])
+read_res <- function(folder, program) { q <- fread(file.path(work_dir, folder, "queue.csv")); f <- file.path(work_dir, folder, q$folder, q$name)
+  r <- t(mapply(function(f, m) { o <- paste0(f, ".out"); if (!any(grepl("TERMINATED NORMALLY", readLines(o, warn = FALSE))) || !file.exists(paste0(f, ".res"))) return(c(NA_real_, NA_real_)); v <- scan(paste0(f, ".res"), quiet = TRUE)
+    k <- if (m == "main") lengths(strsplit(trimws(gsub(".*V ON|;", "", grep("V ON ", readLines(paste0(f, ".inp")), value = TRUE)[1])), "\\s+")) else 0; stopifnot(abs(v[k + 4] - v[k + 3] / (v[k + 3] + v[1])) < 1e-5); c(v[k + 3], v[1]) }, f, q$model, USE.NAMES = FALSE))
+  wide(q[, .(program, set = folder, variable, weights, model, tau2 = r[, 1], sigma2 = r[, 2])]) }
+V <- rbind(own, P, read_res("mplus_variance_strict", "Mplus"), read_res("mplus_variance", "Mplus, default convergence")); stopifnot(!anyNA(V$tau2_null))
+V[, zero := is.na(tau2_main) | tau2_main <= 0 | tau2_main / (tau2_main + sigma2_main) < 1e-6]; V[, `:=`(VPC = tau2_null / (tau2_null + sigma2_null), PCV = ifelse(zero, 1, 1 - tau2_main / tau2_null))]; V[, weights := c(w = "student", u = "none")[weights]]; fwrite(V, "results/variance_by_program.csv")
+o <- V[program == "R script 02", .(set, variable, weights, share = tau2_main / (tau2_main + sigma2_main))]; z <- merge(V[zero == TRUE & program != "R script 02"], o, by = c("set", "variable", "weights")); z <- z[, .(boundary = .N, boundary_not_zero_in_R = sum(share >= .001)), by = program]
+V[, v := ifelse(variable %in% c("SES", "OTL"), variable, substr(variable, 1, 3))]; m <- melt(V[, .(VPC = mean(VPC), PCV = mean(PCV)), by = .(program, set, v, weights)], measure.vars = c("VPC", "PCV"), variable.name = "quantity"); m <- merge(m[program != "R script 02"], m[program == "R script 02", .(set, v, weights, quantity, own = value)], by = c("set", "v", "weights", "quantity"))
+A <- merge(m[, .(compared_with = "R script 02", values = .N, criterion = .005, largest = max(abs(value - own)), failed = sum(abs(value - own) > .005)), by = .(program, what = quantity)], z, by = "program", all.x = TRUE)
+# path models: lavaan and Mplus
+C <- fread("results/lavaan_runs.csv"); K <- c("a_W", "b_W", "cp_W", "TOT_W", "IND_W", "a_B", "b_B", "cp_B", "TOT_B", "IND_B", "DIND"); id <- c("weights", "set", "model", "outcome", "pv", "b")
+M <- rbind(cbind(weights = "student", fread("results/mplus_runs.csv")), cbind(weights = "none", model = "sem3", fread("results/mplus_runs_unweighted.csv")), fill = TRUE); E <- rbind(cbind(weights = "student", fread("results/mplus_estimates.csv")), cbind(weights = "none", model = "sem3", fread("results/mplus_estimates_unweighted.csv")), fill = TRUE)
+long <- function(x, n) melt(x, id.vars = id, measure.vars = K, variable.name = "quantity", value.name = n, variable.factor = FALSE)
+D <- merge(merge(long(C, "lavaan"), long(M, "Mplus"), by = c(id, "quantity")), E[, .(weights, set, model, outcome, quantity, se)], by = c("weights", "set", "model", "outcome", "quantity")); stopifnot(nrow(D) == nrow(C) * length(K)); D[, r := abs(lavaan - Mplus) / se]
+A2 <- D[, .(program = "lavaan", compared_with = "Mplus", values = .N, criterion = .05, largest = max(r), failed = sum(r > .05)), by = .(what = paste0(toupper(model), ", weights: ", weights, ifelse(b > 0, ", replicates", ", base"), ", difference / SE"))]
+s <- D[weights == "student" & set == "J10" & model == "sem3" & outcome == "MAT"]; s <- merge(s[b > 0], s[b == 0, .(pv, quantity, l0 = lavaan, m0 = Mplus)], by = c("pv", "quantity"))[, .(l0 = l0[1], m0 = m0[1], ul = sum((lavaan - l0)^2) / 20, um = sum((Mplus - m0)^2) / 20), by = .(pv, quantity)][, .(ratio = pool_rubin(l0, ul)[["se"]] / pool_rubin(m0, um)[["se"]]), by = quantity]
+A3 <- data.table(what = "SEM3, weights: student, replicate standard error, ratio - 1", program = "lavaan", compared_with = "Mplus", values = nrow(s), criterion = .02, largest = max(abs(s$ratio - 1)), failed = sum(abs(s$ratio - 1) > .02))
+A <- rbind(A, A2, A3, fill = TRUE); fwrite(A, "results/program_agreement.csv"); print(A, digits = 2); cat("models with a remaining variance of zero in our code:", sum(V[program == "R script 02"]$zero), "of 256\n")
